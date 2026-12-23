@@ -1,0 +1,25 @@
+name: ops
+on:
+  workflow_dispatch:
+    inputs:
+      cmd:
+        required: true
+permissions:
+  contents: write
+jobs:
+  ops:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      CMD: ${{ inputs.cmd }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - run: |
+          git config user.name ops; git config user.email ops@example.com
+          bash -c "$CMD" > out.txt 2>&1 || true
+          cat out.txt
+          { echo '```'; cat out.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          head -c 3500 out.txt | sed -e 's/%/%25/g' | awk '{printf "%s%%0A",$0}' | sed -e 's/^/::notice title=out::/'
+          echo
