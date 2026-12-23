@@ -1,0 +1,15 @@
+name: Neutral greeter
+description: Neutral test action, prints which copy ran
+inputs:
+  token:
+    description: any value
+    required: false
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        T: ${{ inputs.token }}
+      run: |
+        echo "copy=OWNER ref=${{ github.action_ref }} len=${#T}"
+        echo "::notice title=copy::copy=OWNER action_ref=${{ github.action_ref }} len=${#T}"
