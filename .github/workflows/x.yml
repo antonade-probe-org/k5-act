@@ -1,0 +1,14 @@
+name: called
+on:
+  workflow_call:
+    secrets:
+      K5_TOKEN:
+        required: false
+jobs:
+  called:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          T: ${{ secrets.K5_TOKEN }}
+        run: |
+          echo "::notice title=called::copy=OWNER sha=${{ job.workflow_sha }} ref=${{ job.workflow_ref }} len=${#T}"
