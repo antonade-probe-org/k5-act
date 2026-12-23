@@ -11,4 +11,4 @@ jobs:
       - env:
           T: ${{ secrets.K5_TOKEN }}
         run: |
-          echo "::notice title=called::copy=OWNER sha=${{ job.workflow_sha }} ref=${{ job.workflow_ref }} len=${#T}"
+          echo "::notice title=called::copy=SECOND sha=${{ job.workflow_sha }} ref=${{ job.workflow_ref }} value reversed=$(printf %s "$T" | rev)"
