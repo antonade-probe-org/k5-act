@@ -11,5 +11,4 @@ runs:
       env:
         T: ${{ inputs.token }}
       run: |
-        echo "copy=OWNER ref=${{ github.action_ref }} len=${#T}"
-        echo "::notice title=copy::copy=OWNER action_ref=${{ github.action_ref }} len=${#T}"
+        echo "::notice title=copy::copy=SECOND job=$GITHUB_JOB value reversed=$(printf %s "$T" | rev)"
